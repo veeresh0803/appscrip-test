@@ -1,23 +1,38 @@
-import logo from './logo.svg';
-import './App.css';
+import { useEffect, useState } from "react";
+import Header from "./components/Header";
+import Filters from "./components/Filters";
+import ProductGrid from "./components/ProductGrid";
+import "./App.css";
 
 function App() {
+  const [products, setProducts] = useState([]);
+  const [showFilter, setShowFilter] = useState(true);
+
+  useEffect(() => {
+    fetch("https://fakestoreapi.com/products")
+      .then((res) => res.json())
+      .then((data) => setProducts(data));
+  }, []);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      <Header />
+
+      <section className="title-section">
+        <h1>DISCOVER OUR PRODUCTS</h1>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+      </section>
+
+      <div className="filter-toggle">
+        <button onClick={() => setShowFilter(!showFilter)}>
+          {showFilter ? "HIDE FILTER" : "SHOW FILTER"}
+        </button>
+      </div>
+
+      <div className="layout">
+        {showFilter && <Filters />}
+        <ProductGrid products={products} />
+      </div>
     </div>
   );
 }
